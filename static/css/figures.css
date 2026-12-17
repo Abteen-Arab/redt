@@ -1,0 +1,78 @@
+/* Overview. Each panel keeps the aspect ratio of the original slide image. */
+.overview-figure {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: stretch;
+  gap: 1.5rem;
+  color: inherit;
+  cursor: zoom-in;
+}
+.overview-figure:hover { text-decoration: none; color: inherit; }
+.overview-figure img { width: 100%; }
+.overview-scene, .overview-plots { display: grid; align-content: space-between; gap: 1rem; }
+.overview-plots { border-left: 1px dashed #c9cfd8; padding-left: 1.5rem; }
+.overview-metrics, .overview-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.overview-metrics { margin: 0; text-align: center; align-items: center; }
+.overview-metrics div + div { border-left: 1px solid var(--border); }
+.overview-metrics dt { font-size: clamp(.75rem, 1.25vw, .9rem); color: var(--muted); }
+.overview-metrics dd { margin: 0; color: var(--link); font: 700 clamp(1.25rem, 2.25vw, 1.65rem)/1.3 var(--display-font); }
+.overview-views { gap: .5rem; }
+.overview-views img { border-radius: 3px; }
+
+/* Keep method columns aligned when switching scenes or scrolling horizontally. */
+.scroll-hint { display: none; }
+.comparison-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 22% repeat(4, minmax(0, 1fr));
+  column-gap: 1%;
+  align-items: center;
+  min-width: 48rem;
+  background: #fff;
+}
+.comparison-grid img { width: 100%; }
+.comparison-grid > [class^="method-"], .input-heading {
+  font: 600 1.25rem/1.35 var(--display-font);
+  text-align: center;
+}
+.method-vggt { color: #606068; }
+.method-omega { color: #91416d; }
+.method-zipmap { color: #a35609; }
+.method-redt { color: var(--link); }
+/* Reserve the same row heights for both scenes without distorting the plots. */
+.comparison-grid > img { object-fit: contain; }
+.comparison-grid .depth { aspect-ratio: 1.4; }
+.comparison-grid .pose { aspect-ratio: 1.12; }
+.comparison-grid .cloud { aspect-ratio: 1.2; }
+.input-frames { display: contents; }
+.input-heading { padding-right: 23%; }
+.input-frames img { width: 77%; grid-column: 1; border-radius: 3px; }
+.input-frames img:nth-child(1) { grid-row: 3; }
+.input-frames img:nth-child(2) { grid-row: 5; }
+.input-frames img:nth-child(3) { grid-row: 7; }
+.row-heading {
+  grid-column: 2 / -1;
+  padding: .55rem 0 .25rem;
+  font: 600 1rem/1.4 var(--display-font);
+}
+.row-heading ~ .row-heading { margin-top: .65rem; border-top: 1px solid var(--border); }
+/* The first plot carries the shared z-axis in the gutter to its left. */
+.comparison-grid .pose-with-axis { max-width: none; justify-self: end; }
+#scene-dynamic .pose-with-axis { width: calc(100% * 552 / 496); aspect-ratio: calc(1.12 * 552 / 496); }
+#scene-eth3d .pose-with-axis { width: calc(100% * 585 / 469); aspect-ratio: calc(1.12 * 585 / 469); }
+.dataset-credit { display: block; margin-top: .25rem; font-size: .825rem; }
+.scene-panel .figure-caption a { display: inline-block; white-space: nowrap; }
+
+@media (max-width: 51rem) {
+  .overview-figure { grid-template-columns: 1fr; gap: 1rem; max-width: 36rem; margin-inline: auto; }
+  .overview-plots { border-left: 0; border-top: 1px dashed #c9cfd8; padding: 1.25rem 0 0; }
+  .overview-views { gap: .35rem; }
+  .overview-metrics dt { font-size: .8rem; }
+  .overview-metrics dd { font-size: clamp(1.1rem, 4.9vw, 1.45rem); }
+  .comparison-grid { min-width: 46rem; }
+  .comparison-grid > [class^="method-"], .input-heading { font-size: 1.125rem; }
+  .row-heading span { position: sticky; left: 0; }
+}
+@media (max-width: 49rem) {
+  .scroll-hint { display: block; margin-bottom: .75rem; text-align: center; color: var(--muted); font-size: .8125rem; }
+}

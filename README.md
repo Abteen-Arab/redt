@@ -1,31 +1,27 @@
 # ReDT
 
 **Resolution-Decoupled Visual Geometry Transformer**
+Abteen Arab, Guile Wu and Dongfeng Bai · Accepted to ICLR 2027
 
-Abteen Arab¹²*, Guile Wu¹, Dongfeng Bai¹  
-¹ Huawei Noah’s Ark Lab · ² University of British Columbia
+[Project page](https://abteen-arab.github.io/redt/) · [Technical report](https://arxiv.org/abs/2610.25517) · [BibTeX](https://abteen-arab.github.io/redt/#citation)
 
-A local static project website. Open `index.html` directly; no build, installation, or external service is required. For a browser preview, run `python3 -m http.server 8765 --bind 127.0.0.1` in this folder, then open `http://127.0.0.1:8765`.
+## Preview and publish
 
-## Contents
+Run `python3 -m http.server 8765 --bind 127.0.0.1` from the repository root and open [the local preview](http://127.0.0.1:8765/). The site uses plain HTML, CSS and JavaScript. GitHub Pages serves the root of `main` at `/redt/`. Keep asset paths relative. The canonical and social preview URLs in `index.html` are absolute.
 
-- Technical Report linked to the [arXiv PDF](https://arxiv.org/pdf/2610.25517); Paper remains marked “Coming soon” until its URL is available.
-- Original teaser, architecture, HD scaling figure, and two qualitative comparisons.
-- Verbatim manuscript abstract and four evidence-grounded takeaways.
-- CD, time, and speedup relative to VGGT for nine benchmark settings and nine methods. Standard-resolution results expand below the four HD tables.
-- Manual scene carousel with scene buttons, previous/next controls, keyboard navigation, and full-resolution image links.
-- Citation using the author list supplied by the project owner.
+## Content and figures
 
-`index.html` contains the page content. `static/css/index.css` supplies responsive styling. `static/js/index.js` implements the carousel and citation copying without JavaScript dependencies. All scientific images are stored locally; lossless WebP versions load first and PNG originals remain available through the figure links. Google Fonts are optional, with local system-font fallbacks.
+- `index.html` contains the abstract, figures, benchmark tables and conference citation. The Technical Report button opens the arXiv PDF. The Paper button remains disabled pending a conference link.
+- `static/css/index.css` styles the page and `static/css/figures.css` aligns the overview and comparison grids. The 1200 × 630 social card is `static/images/redt-preview.png`.
+- `static/images/overview/` contains the truck views, reconstruction and plots. The 8.60 s forward pass and 61.14 GiB memory measurement describe that example.
+- `static/images/comparisons/` contains the individual inputs, depth maps, camera pose plots and point clouds. Both scenes use the same method order of VGGT, VGGT-Ω, ZipMap and ReDT. The ETH3D camera plots follow that order in the source strip.
+- The overview and both scene grids link to larger PNG exports. Refresh the matching PNG and WebP exports in `static/images/` when changing a figure.
+- `static/js/index.js` handles citation copying and manual scene switching. Use the arrow keys, Home or End on the scene controls. Inside a comparison, scroll horizontally on narrow screens. Both scenes remain available without JavaScript.
 
-## Source and editorial decisions
-
-Content comes from the supplied `ICLR_2027` manuscript and image assets. Author names and affiliations were confirmed directly by the project owner. No publication acceptance, year, author homepage, code URL, or arXiv identifier has been invented.
-
-The result tables are the numerical source of truth where prose disagrees. CD and runtime precision is retained. Speedup is VGGT runtime divided by each method’s runtime in the same benchmark, rounded to two decimals. Bold denotes the lowest CD or time within each dataset, including ties; blue shading identifies the ReDT variants. The 20-view ETH3D scaling plot explicitly excludes task heads from runtime and memory measurements.
-
-The original images and labels are unchanged, including the manuscript’s resolution nomenclature. The teaser’s 8.60-second example is presented as the illustrated forward pass, separately from benchmark table values. The technical report links to the author-supplied arXiv PDF; the Paper resource remains marked “Coming soon” until its URL is available.
+The nine benchmark tables retain the reported Chamfer distance and runtime precision. Speedup divides VGGT runtime by each method’s runtime in the same setting and rounds to two decimals. Bold marks the lowest distance or time, including ties. Blue shading marks ReDT variants.
 
 ## Attribution
 
-Built from the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template), adapted from [Nerfies](https://nerfies.github.io/). Visual styling follows [VGGT-Ω](https://vggt-omega.github.io/). Website template licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); supplied research figures retain their existing rights.
+The static comparison uses resized views DSC_0286, DSC_0288 and DSC_0290 from the [ETH3D Courtyard dataset](https://www.eth3d.net/datasets) by T. Schöps et al., CVPR 2017, under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The first view comes from the project slides. The other two come from the undistorted DSLR sequence.
+
+Built with the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template), adapted from [Nerfies](https://nerfies.github.io/). Styling draws on [VGGT-Ω](https://vggt-omega.github.io/) and [VGGT-Prime](https://vggt-prime.github.io/). The website template is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Research figures retain their existing rights.

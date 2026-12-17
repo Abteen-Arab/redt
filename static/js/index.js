@@ -78,7 +78,7 @@
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       var target = event.target;
       if (target instanceof Element && (
-        target.closest('input, textarea, select, a, [role="textbox"]') || target.isContentEditable
+        target.closest('.comparison-scroll, input, textarea, select, a, [role="textbox"]') || target.isContentEditable
       )) return;
 
       var nextIndex;
@@ -94,7 +94,19 @@
       showScene(nextIndex);
     });
 
-    showScene(0);
+    function linkedScene() {
+      return panels.findIndex(function (panel) {
+        return '#' + panel.id === window.location.hash;
+      });
+    }
+
+    showScene(Math.max(0, linkedScene()));
+    window.addEventListener('hashchange', function () {
+      var index = linkedScene();
+      if (index < 0) return;
+      showScene(index);
+      panels[index].scrollIntoView({ block: 'start' });
+    });
     carousel.querySelectorAll('.carousel-controls, .scene-tabs').forEach(function (controls) {
       controls.hidden = false;
     });
