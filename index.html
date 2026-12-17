@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Google+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/index.css?v=eb35a6b2db">
-  <link rel="stylesheet" href="static/css/figures.css?v=788033db4a">
+  <link rel="stylesheet" href="static/css/figures.css?v=32fb16b806">
   <script defer src="static/js/index.js?v=88901d80b8"></script>
 </head>
 <body>
@@ -214,7 +214,7 @@
             <figure class="research-figure">
               <p class="scroll-hint" aria-hidden="true">Scroll sideways to compare all four methods ↔</p>
               <div class="comparison-scroll" role="region" tabindex="0" aria-label="Static ETH3D comparison. Scroll horizontally to see all methods on small screens.">
-                <div class="comparison-grid">
+                <a class="comparison-grid" href="static/images/qualitative-eth3d.png" target="_blank" rel="noopener" aria-label="Open the ETH3D comparison at full resolution in a new tab">
                   <div class="input-heading">Input</div>
                   <div class="method-vggt">VGGT</div>
                   <div class="method-omega">VGGT-Ω</div>
@@ -240,12 +240,8 @@
                   <img class="cloud" src="static/images/comparisons/eth3d-cloud-omega.webp" width="512" height="422" loading="lazy" decoding="async" alt="VGGT-Ω point cloud for the Static ETH3D scene">
                   <img class="cloud" src="static/images/comparisons/eth3d-cloud-zipmap.webp" width="512" height="422" loading="lazy" decoding="async" alt="ZipMap point cloud for the Static ETH3D scene">
                   <img class="cloud" src="static/images/comparisons/eth3d-cloud-redt.webp" width="512" height="422" loading="lazy" decoding="async" alt="ReDT point cloud for the Static ETH3D scene">
-                </div>
+                </a>
               </div>
-              <figcaption class="figure-caption"><strong>Static courtyard.</strong> The four methods recover similar camera paths. ReDT preserves depth boundaries along the furniture and windows of the building.
-                <a href="static/images/qualitative-eth3d.png" target="_blank" rel="noopener" aria-label="Open the Static ETH3D comparison at full resolution in a new tab">View full comparison<span aria-hidden="true"> ↗</span></a>
-                <small class="dataset-credit">Courtyard views from <a href="https://www.eth3d.net/datasets" target="_blank" rel="noopener">ETH3D</a> by Schöps et al., resized under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>.</small>
-              </figcaption>
             </figure>
           </article>
         </div>
@@ -278,7 +274,7 @@
   </main>
   <footer class="site-footer"><div class="container footer-content">
     <p>Built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>, adapted from <a href="https://nerfies.github.io/" target="_blank" rel="noopener noreferrer">Nerfies</a>. Visual style inspired by <a href="https://vggt-omega.github.io/" target="_blank" rel="noopener noreferrer">VGGT-Ω</a>.</p>
-    <p>Website template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</p>
+    <p>Website template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://github.com/Abteen-Arab/redt#attribution" target="_blank" rel="noopener noreferrer">Image credits</a></p>
   </div></footer>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0050b3cf92c0432c825b62b104166122"}'></script>
