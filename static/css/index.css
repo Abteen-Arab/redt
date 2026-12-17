@@ -58,22 +58,28 @@ svg { flex: none; }
 
 /* Publication heading and resources. */
 .page-header { padding: 3.75rem 0 1.5rem; text-align: center; }
-.publication-title {
-  margin: 0;
-  font-family: var(--display-font);
-  font-size: clamp(2.75rem, 6vw, 4rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -.045em;
+.publication-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .8em;
+  margin: 0 auto 1.75rem;
+  font: 500 clamp(1rem, 4.1vw, 2rem)/1.15 var(--display-font);
+  letter-spacing: -.027em;
 }
-.publication-title .title-re { color: #d13b40; }
-.publication-title .title-dt { color: var(--link); }
+.publication-title {
+  color: var(--link);
+  font-size: 2.55em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+.title-re { color: #d13b40; }
 .publication-subtitle {
-  margin: .8rem auto 1.7rem;
-  font-family: var(--display-font);
-  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
-  line-height: 1.4;
-  text-wrap: balance;
+  border-left: 2px solid #dce2e8;
+  padding-left: .8em;
+  text-align: left;
+  text-wrap: initial;
 }
 .publication-authors,
 .publication-affiliations,
@@ -243,8 +249,8 @@ a.resource-button:hover { background: #232225; text-decoration: none; }
 @media (max-width: 48rem) {
   .container { width: calc(100% - 2.5rem); }
   .page-header { padding: 2.5rem 0 1.25rem; }
-  .publication-subtitle { margin-bottom: 1.3rem; }
-  .desktop-break { display: none; }
+  .publication-heading { margin-bottom: 1.3rem; gap: .65em; }
+  .publication-subtitle { border-left-width: 1px; padding-left: .65em; }
   .publication-authors { column-gap: 1rem; font-size: 1.0625rem; }
   .publication-affiliations { font-size: 1rem; }
   .section { padding: 2rem 0; }
@@ -282,7 +288,7 @@ a.resource-button:hover { background: #232225; text-decoration: none; }
   .container { width: 100%; }
   .page-header { padding: 0 0 1rem; }
   .section { padding: 1rem 0; }
-  .publication-title { font-size: 32pt; }
+  .publication-heading { font-size: 14pt; }
   .section-title { font-size: 20pt; margin-bottom: 1rem; }
   .skip-link, .publication-links, .carousel-controls, .scene-tabs, .citation-actions { display: none; }
   .research-figure, .takeaway, .benchmark, .scene-panel { break-inside: avoid; }
