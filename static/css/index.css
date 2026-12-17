@@ -180,7 +180,6 @@ a.resource-button:hover { background: #232225; text-decoration: none; }
 .data-table tbody tr:last-child { border-bottom-color: #b6bfca; }
 .data-table .ours { background: #f0f5fa; }
 .data-table .ours th { color: #235e9a; font-weight: 600; }
-.table-note { margin-top: 1.25rem; color: var(--muted); font-size: .875rem; line-height: 1.7; }
 .supplementary-results { margin-top: 2.25rem; border-block: 1px solid var(--border); padding: 1.25rem 0; }
 .supplementary-results summary { cursor: pointer; font: 500 1.25rem/1.4 var(--display-font); width: fit-content; margin-inline: auto; }
 .supplementary-results[open] { padding-bottom: 1.75rem; }
