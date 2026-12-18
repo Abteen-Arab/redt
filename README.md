@@ -11,7 +11,7 @@ Run `python3 -m http.server 8765 --bind 127.0.0.1` from the repository root and 
 
 ## Content and figures
 
-- `index.html` contains the abstract, figures, benchmark tables and conference citation. The Technical Report button opens the arXiv PDF. The Paper button remains disabled pending a conference link.
+- `index.html` contains the abstract, figures, benchmark tables and arXiv citation. The Technical Report button opens the arXiv PDF. The Paper button remains disabled pending a conference link.
 - `static/css/index.css` styles the page and `static/css/figures.css` aligns the overview and comparison grids. The 1200 × 630 social card is `static/images/redt-preview.png`.
 - `static/images/overview/` contains the truck views, reconstruction and plots. The 8.60 s forward pass and 61.14 GiB memory measurement describe that example.
 - `static/images/comparisons/` contains the individual inputs, depth maps, camera pose plots and point clouds. Both scenes use the same method order of VGGT, VGGT-Ω, ZipMap and ReDT. The ETH3D camera plots follow that order in the source strip.
