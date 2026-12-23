@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Google+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/index.css?v=c007f21b88">
+  <link rel="stylesheet" href="static/css/index.css?v=f30b9c1960">
   <link rel="stylesheet" href="static/css/figures.css?v=6ea0d6f59f">
   <script defer src="static/js/index.js?v=88901d80b8"></script>
 </head>
@@ -93,7 +93,6 @@
               <img src="static/images/overview/runtime.webp" width="2048" height="880" alt="Runtime over 100 frames on SAIL-VOS 3D, ScanNet++, UnrealStudios4K and ETH3D.">
             </div>
           </a>
-          <figcaption class="figure-caption"><strong>High-definition geometry in a single forward pass.</strong> ReDT reconstructs the truck from 100 FHD views in 8.60 seconds. The plots compare reconstruction quality on ETH3D and inference time across four HD datasets.</figcaption>
         </figure>
       </div>
     </section>
@@ -135,7 +134,6 @@
         <a class="figure-link" href="static/images/architecture.png" target="_blank" rel="noopener" aria-label="Open the ReDT architecture at full resolution in a new tab">
           <picture><source srcset="static/images/architecture.webp" type="image/webp"><img src="static/images/architecture.png" width="2926" height="1018" loading="lazy" decoding="async" alt="ReDT passes adaptive image patches through a DINO encoder, frame and global or register attention, densification, and camera and DPT heads. The inset shows the DIVA block."></picture>
         </a>
-        <figcaption class="figure-caption"><strong>ReDT architecture.</strong> The camera and DPT heads use the features that ReDT restores to the spatial grid. The inset shows how DIVA uses test-time training (TTT) to process the basis tokens.</figcaption>
       </figure>
     </div></section>
     <section class="section research-section" id="hd-scaling" aria-labelledby="scaling-title"><div class="container">
@@ -147,7 +145,6 @@
         <a class="figure-link" href="static/images/hd-scaling.png" target="_blank" rel="noopener" aria-label="Open the ETH3D scaling plots at full resolution in a new tab">
           <picture><source srcset="static/images/hd-scaling.webp" type="image/webp"><img src="static/images/hd-scaling.png" width="2770" height="730" loading="lazy" decoding="async" alt="ETH3D plots comparing compute time, peak GPU memory, and Chamfer distance for VGGT-Ω, ZipMap, and ReDT-Ω from base resolution to 4K (QHD)."></picture>
         </a>
-        <figcaption class="figure-caption"><strong>ETH3D resolution sweep.</strong> Panels (a) and (b) show runtime and peak GPU memory, excluding the prediction heads. Panel (c) shows the Chamfer distance between reconstructed and reference point clouds.</figcaption>
       </figure>
     </div></section>
     <section class="section research-section" id="results" aria-labelledby="results-title"><div class="container">
